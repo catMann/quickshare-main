@@ -1,0 +1,20 @@
+services:
+  html-go-express:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: html-go-express
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./data:/usr/src/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=8888
+    networks:
+      - html-go-network
+
+networks:
+  html-go-network:
+    driver: bridge
